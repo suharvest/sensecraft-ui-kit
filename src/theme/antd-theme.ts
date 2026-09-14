@@ -1,5 +1,5 @@
 import type { ThemeConfig } from 'antd';
-import { borderRadius, colors, fontFamilySans, layoutSizes, zIndex } from './tokens';
+import { borderRadius, colors, fontFamilySans, layoutSizes, statusColors, zIndex } from './tokens';
 
 const radius = (key: keyof typeof borderRadius) => parseInt(borderRadius[key], 10);
 
@@ -12,6 +12,11 @@ export const antdTheme: ThemeConfig = {
     colorWarning: colors.warning,
     colorError: colors.error,
     colorInfo: colors.info,
+    // 焦点环（antd genFocusOutline：outline 取 colorPrimaryBorder）默认由 primary 派生为
+    // #d3e695，对白仅 1.35:1、对 bgLayout 1.29:1，低于 WCAG 1.4.11 非文字 3:1。
+    // 改用 primaryDark（对白 4.78:1 / 对 bgLayout 4.56:1）。同一 token 还用于
+    // Slider 轨道/手柄、Upload 拖拽框焦点、DatePicker 面板边框、Button 紧凑组分隔线。
+    colorPrimaryBorder: colors.primaryDark,
     borderRadius: radius('md'),
     colorBgContainer: colors.bgContainer,
     colorBgLayout: colors.bgLayout,
@@ -46,7 +51,19 @@ export const antdTheme: ThemeConfig = {
     },
     Input: { borderRadius: radius('md'), controlHeight: 40 },
     Select: { borderRadius: radius('md'), controlHeight: 40 },
-    Tag: { borderRadius: radius('DEFAULT') },
+    Tag: {
+      borderRadius: radius('DEFAULT'),
+      // antd Tag 预设状态色的文字取 colorSuccess/Warning/Error、底色取 color*Bg。
+      // 默认值对比度：success 2.21:1、warning 1.83:1、error 2.99:1（均 <4.5:1）。
+      // 在 Tag 作用域内改用 statusColors 的 fg/bg 对（同色相调暗，≥4.5:1），
+      // StatusTag 与业务里直接写的 <Tag color="success|warning|error"> 同时生效。
+      colorSuccess: statusColors.normal.fg,
+      colorSuccessBg: statusColors.normal.bg,
+      colorWarning: statusColors.warning.fg,
+      colorWarningBg: statusColors.warning.bg,
+      colorError: statusColors.danger.fg,
+      colorErrorBg: statusColors.danger.bg,
+    },
     Menu: {
       itemBorderRadius: radius('md'),
       itemMarginInline: 8,
