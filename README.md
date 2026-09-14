@@ -15,14 +15,14 @@ Seeed SenseCraft 应用统一 UI 组件库 —— SenseCraft 系列应用的共�
 ### 1. npm registry（推荐）
 
 ```bash
-npm install @suharvest/ui-kit@^0.1.6
+npm install @suharvest/ui-kit@^0.1.7
 ```
 
 ```jsonc
 // package.json
 {
   "dependencies": {
-    "@suharvest/ui-kit": "^0.1.6"
+    "@suharvest/ui-kit": "^0.1.7"
   }
 }
 ```
@@ -38,7 +38,7 @@ registry 不可用时的备选方案，仓库转公开前消费方机器需要�
 // package.json
 {
   "dependencies": {
-    "@suharvest/ui-kit": "git+ssh://git@github.com/suharvest/sensecraft-ui-kit.git#v0.1.6"
+    "@suharvest/ui-kit": "git+ssh://git@github.com/suharvest/sensecraft-ui-kit.git#v0.1.7"
   }
 }
 ```
