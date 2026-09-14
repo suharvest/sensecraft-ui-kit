@@ -49,8 +49,12 @@ export const antdTheme: ThemeConfig = {
       headerColor: colors.text,
       rowHoverBg: colors.bgLayout,
     },
-    Input: { borderRadius: radius('md'), controlHeight: 40 },
-    Select: { borderRadius: radius('md'), controlHeight: 40 },
+    // 输入类控件聚焦时 outline 为 none，可见焦点只有 activeBorderColor（默认 colorPrimary，
+    // 对白 2.17:1 / 对 bgLayout 2.07:1，<3:1 非文字门槛）。改用 primaryDark（4.78 / 4.56:1）。
+    Input: { borderRadius: radius('md'), controlHeight: 40, activeBorderColor: colors.primaryDark },
+    InputNumber: { activeBorderColor: colors.primaryDark },
+    Select: { borderRadius: radius('md'), controlHeight: 40, activeBorderColor: colors.primaryDark },
+    DatePicker: { activeBorderColor: colors.primaryDark },
     Tag: {
       borderRadius: radius('DEFAULT'),
       // antd Tag 预设状态色的文字取 colorSuccess/Warning/Error、底色取 color*Bg。

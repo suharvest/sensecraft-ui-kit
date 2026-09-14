@@ -70,6 +70,16 @@ describe('StatusTag 对比度（WCAG AA，按 antdTheme 实际 token 计算）',
     expect(contrast(globalToken.colorPrimaryBorder, colors.bgLayout)).toBeGreaterThanOrEqual(3);
   });
 
+  it.each(['Input', 'InputNumber', 'Select', 'DatePicker'] as const)(
+    '%s 聚焦边框 activeBorderColor 对白底与 bgLayout ≥3:1',
+    (name) => {
+      const c = (antdTheme.components?.[name] as { activeBorderColor?: string } | undefined)?.activeBorderColor;
+      expect(c, `${name}.activeBorderColor 未设置`).toBeDefined();
+      expect(contrast(c!, colors.bgContainer)).toBeGreaterThanOrEqual(3);
+      expect(contrast(c!, colors.bgLayout)).toBeGreaterThanOrEqual(3);
+    },
+  );
+
   it('渲染后注入的 Tag 样式使用覆盖后的颜色', () => {
     const i18n = initI18n({ instance: createInstance(), defaultLanguage: 'zh' });
     render(
