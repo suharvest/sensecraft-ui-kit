@@ -25,7 +25,7 @@ export type AppConfigProviderProps = ConfigProviderProps;
  *
  * 宿主已经显式传了 `locale` 或 `renderEmpty` 时以宿主为准（可用于覆盖成业务定制文案）。
  */
-export function AppConfigProvider({ locale, renderEmpty, theme, ...rest }: ConfigProviderProps) {
+export function AppConfigProvider({ locale, renderEmpty, theme, button, ...rest }: ConfigProviderProps) {
   const { t, i18n } = useTranslation(COMMON_NAMESPACE);
   const lang = resolveLanguage(i18n.language);
 
@@ -34,6 +34,7 @@ export function AppConfigProvider({ locale, renderEmpty, theme, ...rest }: Confi
       theme={theme ?? antdTheme}
       locale={locale ?? ANTD_LOCALE_MAP[lang]}
       renderEmpty={renderEmpty ?? (() => <Empty description={t('error.noData')} />)}
+      button={{ autoInsertSpace: false, ...button }}
       {...rest}
     />
   );

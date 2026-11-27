@@ -34,7 +34,7 @@ export function LoginPage(props: LoginPageProps) {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 24,
-        background: `linear-gradient(135deg, ${colors.bgLayout} 0%, #e8f4d4 100%)`,
+        background: `linear-gradient(135deg, ${colors.bgLayout} 0%, ${colors.activeBg} 100%)`,
       }}
     >
       <Card style={{ width: 380 }}>

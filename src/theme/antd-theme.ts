@@ -12,15 +12,14 @@ export const antdTheme: ThemeConfig = {
     colorWarning: colors.warning,
     colorError: colors.error,
     colorInfo: colors.info,
-    // 焦点环（antd genFocusOutline：outline 取 colorPrimaryBorder）默认由 primary 派生为
-    // #d3e695，对白仅 1.35:1、对 bgLayout 1.29:1，低于 WCAG 1.4.11 非文字 3:1。
-    // 改用 primaryDark（对白 4.78:1 / 对 bgLayout 4.56:1）。同一 token 还用于
-    // Slider 轨道/手柄、Upload 拖拽框焦点、DatePicker 面板边框、Button 紧凑组分隔线。
+    // 焦点环（antd genFocusOutline：outline 取 colorPrimaryBorder）默认由 primary 派生，
+    // 低于 WCAG 1.4.11 非文字 3:1。改用 primaryDark（对白 5.22:1 / 对 bgLayout 4.99:1）。
     colorPrimaryBorder: colors.primaryDark,
     borderRadius: radius('md'),
     colorBgContainer: colors.bgContainer,
     colorBgLayout: colors.bgLayout,
     colorBorder: colors.border,
+    colorBorderSecondary: '#F0F0F0',
     colorText: colors.text,
     colorTextSecondary: colors.textSecondary,
     colorTextTertiary: colors.textTertiary,
@@ -31,8 +30,8 @@ export const antdTheme: ThemeConfig = {
       borderRadius: radius('md'),
       controlHeight: 40,
       fontWeight: 500,
-      // 主按钮白字压在 colors.primary 上只有 2.17:1（WCAG AA 不达标），
-      // 改用 primaryDark 系承载白字，比值见 tokens.ts 注释与 test/theme.test.ts。
+      // 主按钮白字压在 colors.primary 上低于 WCAG AA 4.5:1，
+      // 改用 primaryDark 系承载白字（5.22:1），比值见 tokens.ts 注释与 test/theme.test.ts。
       colorPrimary: colors.primaryDark,
       colorPrimaryHover: colors.primaryDarkHover,
       colorPrimaryActive: colors.primaryDarkActive,
@@ -40,14 +39,14 @@ export const antdTheme: ThemeConfig = {
     },
     Card: {
       borderRadius: radius('lg'),
-      boxShadow: '0 1px 3px 0 rgba(140,192,32,0.1)',
+      boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
       bodyPadding: layoutSizes.contentPadding,
     },
     Table: {
       borderRadius: radius('md'),
       headerBg: colors.bgLayout,
       headerColor: colors.text,
-      rowHoverBg: colors.bgLayout,
+      rowHoverBg: colors.hoverBg,
     },
     // 输入类控件聚焦时 outline 为 none，可见焦点只有 activeBorderColor（默认 colorPrimary，
     // 对白 2.17:1 / 对 bgLayout 2.07:1，<3:1 非文字门槛）。改用 primaryDark（4.78 / 4.56:1）。
@@ -72,10 +71,10 @@ export const antdTheme: ThemeConfig = {
       itemBorderRadius: radius('md'),
       itemMarginInline: 8,
       itemMarginBlock: 4,
-      // 侧栏选中项原用 colors.primary 当文字色，压在浅底上只有 3.22:1，
-      // 改用 primaryDark（对 bgLayout 4.56:1）+ bgLayout 浅底承托。
+      // 侧栏选中项（含子菜单父级）使用 primaryDark（对 activeBg #ECF4D9 4.60:1）
       itemSelectedColor: colors.primaryDark,
-      itemSelectedBg: colors.bgLayout,
+      itemSelectedBg: colors.activeBg,
+      subMenuItemSelectedColor: colors.primaryDark,
     },
     Pagination: {
       // 当前页码文字默认压在 colorPrimary（primary，对白 2.17:1）上，不达标；

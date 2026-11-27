@@ -7,12 +7,16 @@ export const tailwindExtend = {
       DEFAULT: colors.primary,
       hover: colors.primaryHover,
       active: colors.primaryActive,
+      soft: colors.activeBg,
+      'hover-row': colors.hoverBg,
       // AA 达标的深色系：文字压在主色块上、或主色本身当文字色时用这三档
       // （对比度依据见 src/theme/tokens.ts 注释）
       dark: colors.primaryDark,
       'dark-hover': colors.primaryDarkHover,
       'dark-active': colors.primaryDarkActive,
     },
+    'active-bg': colors.activeBg,
+    'hover-bg': colors.hoverBg,
     success: colors.success,
     warning: colors.warning,
     danger: colors.error,

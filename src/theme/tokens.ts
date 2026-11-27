@@ -1,48 +1,45 @@
 /**
  * 单一 token 源 —— antd theme、Tailwind extend、dist/tokens.css 三份产物都由这里生成，
- * 数值出处见 docs/specs/ui-style-guide.md §1.5（seeed-solutions-hub）。
+ * 对齐 Seeed Studio (wp_next) 官方品牌与中性色板。
  */
 
 export const colors = {
-  primary: '#8CC020',
-  primaryHover: '#7aad1c',
-  primaryActive: '#689a18',
+  primary: '#8FC31F',
+  primaryHover: '#6F9C14',
+  primaryActive: '#547714',
   /**
-   * 对比度规则与派生色（docs/specs/ui-style-guide.md §1.1）：
-   * 品牌绿 #8CC020 对白字仅 2.17:1，对白底也仅 2.17:1，均低于 WCAG AA 4.5:1，
-   * 不能直接承载文字。凡"文字压在主色块上"或"主色作为文字色"的场景，
-   * 一律改用 primaryDark 系（对白 4.78:1，对 bgLayout 4.56:1），primary 本身
-   * 只保留给不承载文字的装饰/强调用途（图标、边框、阴影色）。
-   * 取值：primaryDark = primary 整体调暗 35%，hover/active 依次再调暗 5%，
-   * 与 primaryHover/primaryActive 的调暗节奏保持一致，可用 scripts 里的
-   * 对比度校验脚本复算（见 test/theme.test.ts 的 WCAG 断言）。
+   * 对比度规则与派生色：
+   * 品牌绿 #8FC31F 对白字仅 2.09:1，均低于 WCAG AA 4.5:1，不能直接承载文字。
+   * 凡"文字压在主色块上"或"主色作为文字色"的场景，一律改用 primaryDark 系
+   * （Seeed 700 #547714，对白 5.22:1，对 activeBg #ECF4D9 4.60:1，对 bgLayout #F8FAFC 4.99:1），
+   * primary 本身只保留给不承载文字的装饰/强调用途。
    */
-  primaryDark: '#5B7D15',
-  primaryDarkHover: '#547313',
-  primaryDarkActive: '#4D6A12',
+  primaryDark: '#547714',
+  primaryDarkHover: '#455E16',
+  primaryDarkActive: '#3A5017',
+  activeBg: '#ECF4D9',
+  hoverBg: '#F9FDE8',
   success: '#52c41a',
-  warning: '#faad14',
+  warning: '#E37318',
   error: '#ff4d4f',
   info: '#1890ff',
   bgContainer: '#ffffff',
-  bgLayout: '#f7fbf0',
-  border: '#ddeec0',
-  text: '#1f2937',
-  textSecondary: '#64748b',
-  textTertiary: '#9ca3af',
+  bgLayout: '#F8FAFC',
+  border: '#E5E7EB',
+  text: '#171717',
+  textSecondary: '#52525B',
+  textTertiary: '#9CA3AF',
 } as const;
 
 /**
- * 四态语义色的背景/前景对（背景沿用 warehouse design-system 的 .status-badge，
- * 前景改为对应色相调暗后的 AA 达标值——原始 colorSuccess/Warning/Error/
- * textTertiary 直接当文字色用在这几个浅底上时，对比度只有 1.78~2.97:1，
- * 全部低于 WCAG AA 4.5:1，见 docs/reports/positioning-ux-review-2026-09-06.md §6）
+ * 四态语义色的背景/前景对，全部满足 WCAG AA ≥ 4.5:1
+ * （参见 test/theme.test.ts 与 test/statusTagContrast.test.tsx 的对比度断言）
  */
 export const statusColors = {
   normal: { bg: '#effce8', fg: '#357f11' },
-  warning: { bg: '#fff7e6', fg: '#96680c' },
-  danger: { bg: '#fff1f0', fg: '#c73c3e' },
-  disabled: { bg: '#f5f5f5', fg: '#6a6f77' },
+  warning: { bg: '#fef7ec', fg: '#aa3913' },
+  danger: { bg: '#fff1f0', fg: '#c30404' },
+  disabled: { bg: '#f5f5f5', fg: '#52525b' },
 } as const;
 
 export const borderRadius = {
@@ -69,6 +66,9 @@ export const layoutSizes = {
 } as const;
 
 export const fontFamilySans = [
+  'Montserrat Variable',
+  'Montserrat',
+  'Inter Variable',
   'Inter',
   '-apple-system',
   'BlinkMacSystemFont',

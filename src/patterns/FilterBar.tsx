@@ -28,7 +28,7 @@ export function FilterBar({ children, onSearch, onReset, actions, loading }: Fil
         background: colors.bgContainer,
         borderRadius: parseInt(borderRadius.lg, 10),
         padding: 20,
-        boxShadow: '0 1px 3px 0 rgba(140,192,32,0.1)',
+        boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
       }}
     >
       <Space wrap size={12}>
