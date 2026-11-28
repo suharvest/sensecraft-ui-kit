@@ -1,9 +1,9 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Breadcrumb, Button, Dropdown, Layout, Menu, Space, Typography } from 'antd';
 import type { MenuProps } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { GlobeIcon, MenuIcon, UserIcon } from '../components/icons';
-import { layoutSizes } from '../theme/tokens';
+import { colors, layoutSizes } from '../theme/tokens';
 import { changeLanguage, resolveLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n';
 import { meetsRole, type UserRole } from './roles';
 
@@ -26,6 +26,9 @@ export interface AppShellProps {
   menuItems: MenuItemDef[];
   selectedKey?: string;
   onMenuSelect?: (key: string) => void;
+  openKeys?: string[];
+  defaultOpenKeys?: string[];
+  onOpenChange?: (openKeys: string[]) => void;
   /** 未传时按最低角色 'view' 过滤菜单（最小可见集）；宿主应用应在用户信息加载后传入真实角色 */
   currentUserRole?: UserRole;
   userName?: ReactNode;
@@ -55,6 +58,17 @@ function toAntdMenuItems(items: MenuItemDef[]): NonNullable<MenuProps['items']> 
   }));
 }
 
+function findParentKeys(items: MenuItemDef[], targetKey: string, ancestors: string[] = []): string[] | null {
+  for (const item of items) {
+    if (item.key === targetKey) return ancestors;
+    if (item.children?.length) {
+      const found = findParentKeys(item.children, targetKey, [...ancestors, item.key]);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 /** 侧栏 + 顶栏 + 面包屑 + 内容区的标准外壳 */
 export function AppShell(props: AppShellProps) {
   const {
@@ -62,6 +76,9 @@ export function AppShell(props: AppShellProps) {
     menuItems,
     selectedKey,
     onMenuSelect,
+    openKeys,
+    defaultOpenKeys,
+    onOpenChange,
     currentUserRole = 'view',
     userName,
     userMenuItems,
@@ -78,10 +95,40 @@ export function AppShell(props: AppShellProps) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const { t, i18n } = useTranslation('common');
 
-  const visibleItems = useMemo(
-    () => toAntdMenuItems(filterMenuByRole(menuItems, currentUserRole)),
+  const filteredItems = useMemo(
+    () => filterMenuByRole(menuItems, currentUserRole),
     [menuItems, currentUserRole],
   );
+  const visibleItems = useMemo(() => toAntdMenuItems(filteredItems), [filteredItems]);
+
+  const activeParentKeys = useMemo(
+    () => (selectedKey ? findParentKeys(filteredItems, selectedKey) ?? [] : []),
+    [filteredItems, selectedKey],
+  );
+  const activeParentKeysSig = activeParentKeys.join('\0');
+
+  const [internalOpenKeys, setInternalOpenKeys] = useState<string[]>(() =>
+    Array.from(new Set([...(defaultOpenKeys ?? []), ...activeParentKeys])),
+  );
+
+  useEffect(() => {
+    if (!activeParentKeys.length) return;
+    setInternalOpenKeys((prev) => {
+      const missing = activeParentKeys.filter((k) => !prev.includes(k));
+      return missing.length ? [...prev, ...missing] : prev;
+    });
+    // Only auto-expand when the active route or its parent chain changes, preserving manual toggles.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedKey, activeParentKeysSig]);
+
+  const resolvedOpenKeys = collapsed ? undefined : openKeys ?? internalOpenKeys;
+  const handleOpenChange = (nextKeys: string[]) => {
+    if (collapsed) return;
+    if (openKeys === undefined) {
+      setInternalOpenKeys(nextKeys);
+    }
+    onOpenChange?.(nextKeys);
+  };
 
   const currentLang = resolveLanguage(i18n.language);
   const languageMenu: MenuProps = {
@@ -99,7 +146,7 @@ export function AppShell(props: AppShellProps) {
         trigger={null}
         width={layoutSizes.siderWidth}
         collapsedWidth={layoutSizes.siderCollapsedWidth}
-        style={{ borderInlineEnd: '1px solid #f0f0f0' }}
+        style={{ borderInlineEnd: `1px solid ${colors.border}` }}
       >
         <div
           data-testid="app-shell-logo"
@@ -124,11 +171,13 @@ export function AppShell(props: AppShellProps) {
           mode="inline"
           items={visibleItems}
           selectedKeys={selectedKey ? [selectedKey] : undefined}
+          openKeys={resolvedOpenKeys}
+          onOpenChange={handleOpenChange}
           onClick={({ key }) => onMenuSelect?.(key)}
           style={{ borderInlineEnd: 'none' }}
         />
         {!collapsed && versionText && (
-          <div style={{ position: 'absolute', bottom: 12, left: 16, color: '#9ca3af', fontSize: 12 }}>
+          <div style={{ position: 'absolute', bottom: 12, left: 16, color: colors.textSecondary, fontSize: 12 }}>
             {versionText}
           </div>
         )}
@@ -142,7 +191,7 @@ export function AppShell(props: AppShellProps) {
             display: 'flex',
             alignItems: 'center',
             gap: 12,
-            borderBottom: '1px solid #f0f0f0',
+            borderBottom: `1px solid ${colors.border}`,
           }}
         >
           <Button

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider, Tag, theme } from 'antd';
 import { createInstance } from 'i18next';
 import { I18nextProvider } from 'react-i18next';
 import { StatusTag } from '../src/components/StatusTag';
 import { initI18n } from '../src/i18n';
-import { antdTheme, colors, statusTagColor, type StatusKey } from '../src/theme';
+import { antdTheme, colors, statusColors, statusTagColor, type StatusKey } from '../src/theme';
 
 // WCAG 2.1 相对亮度 / 对比度；rgba() 先按 alpha 叠到给定底色上
 type RGB = [number, number, number];
@@ -59,10 +59,19 @@ function tagColors(status: StatusKey): { fg: string; bg: string } {
 
 const statuses = Object.keys(statusTagColor) as StatusKey[];
 
-describe('StatusTag 对比度（WCAG AA，按 antdTheme 实际 token 计算）', () => {
-  it.each(statuses)('%s：文字在底色上 ≥4.5:1', (status) => {
-    const { fg, bg } = tagColors(status);
-    expect(contrast(fg, bg), `${status} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+const rgbToHex = (value: string): string => {
+  if (value.startsWith('#')) return value.toLowerCase();
+  return toHex(value).toLowerCase();
+};
+
+describe('StatusTag 对比度（WCAG AA，按 statusColors 与 antdTheme 实际渲染校验）', () => {
+  it.each(statuses)('%s：statusColors 与 Tag preset 均 ≥4.5:1', (status) => {
+    const { fg, bg } = statusColors[status];
+    expect(contrast(fg, bg), `statusColors.${status} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    const preset = tagColors(status);
+    expect(contrast(preset.fg, preset.bg), `antd Tag.${status} ${preset.fg} on ${preset.bg}`).toBeGreaterThanOrEqual(
+      4.5,
+    );
   });
 
   it('焦点环 colorPrimaryBorder 对白底与 bgLayout ≥3:1', () => {
@@ -80,15 +89,34 @@ describe('StatusTag 对比度（WCAG AA，按 antdTheme 实际 token 计算）',
     },
   );
 
-  it('渲染后注入的 Tag 样式使用覆盖后的颜色', () => {
+  it('StatusTag 直接渲染 statusColors[status] 的 bg/fg 并保持 AA 对比度', () => {
     const i18n = initI18n({ instance: createInstance(), defaultLanguage: 'zh' });
-    render(
+    const { container } = render(
       <ConfigProvider theme={antdTheme}>
         <I18nextProvider i18n={i18n}>
           {statuses.map((s) => (
             <StatusTag key={s} status={s} />
           ))}
         </I18nextProvider>
+      </ConfigProvider>,
+    );
+    for (const status of statuses) {
+      const el = container.querySelector(`[data-status="${status}"]`) as HTMLElement | null;
+      expect(el, `missing [data-status="${status}"]`).toBeTruthy();
+      expect(rgbToHex(el!.style.backgroundColor)).toBe(statusColors[status].bg.toLowerCase());
+      expect(rgbToHex(el!.style.color)).toBe(statusColors[status].fg.toLowerCase());
+      expect(el!.style.borderColor).toBe('transparent');
+      expect(el!.style.fontWeight).toBe('500');
+      expect(contrast(el!.style.color, el!.style.backgroundColor)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('原生 <Tag color="success|warning|error"> 注入的样式仍使用 antdTheme 覆盖色', () => {
+    render(
+      <ConfigProvider theme={antdTheme}>
+        <Tag color="success">ok</Tag>
+        <Tag color="warning">warn</Tag>
+        <Tag color="error">err</Tag>
       </ConfigProvider>,
     );
     const css = Array.from(document.querySelectorAll('style'))

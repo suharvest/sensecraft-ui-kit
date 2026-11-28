@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { createInstance } from 'i18next';
 import { act, render, screen } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
-import { List } from 'antd';
+import { Button, List } from 'antd';
 import { AppConfigProvider } from '../src/components/AppConfigProvider';
 import { initI18n } from '../src/i18n';
 
@@ -57,5 +57,32 @@ describe('AppConfigProvider', () => {
       </I18nextProvider>,
     );
     expect(screen.getByText('自定义空态')).toBeTruthy();
+  });
+
+  it('默认关闭两字中文按钮自动插空格（button.autoInsertSpace = false）', () => {
+    const i18n = initI18n({ instance: createInstance(), defaultLanguage: 'zh' });
+    const { container } = render(
+      <I18nextProvider i18n={i18n}>
+        <AppConfigProvider>
+          <Button type="primary">确认</Button>
+        </AppConfigProvider>
+      </I18nextProvider>,
+    );
+    const btn = container.querySelector('button.ant-btn') as HTMLButtonElement;
+    expect(btn.textContent).toBe('确认');
+    expect(btn.classList.contains('ant-btn-two-chinese-chars')).toBe(false);
+  });
+
+  it('显式传 autoInsertSpaceInButton={true} 时保留两字中文插空格', () => {
+    const i18n = initI18n({ instance: createInstance(), defaultLanguage: 'zh' });
+    const { container } = render(
+      <I18nextProvider i18n={i18n}>
+        <AppConfigProvider autoInsertSpaceInButton>
+          <Button type="primary">确认</Button>
+        </AppConfigProvider>
+      </I18nextProvider>,
+    );
+    const btn = container.querySelector('button.ant-btn') as HTMLButtonElement;
+    expect(btn.textContent).toBe('确 认');
   });
 });

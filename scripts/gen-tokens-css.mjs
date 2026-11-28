@@ -53,6 +53,9 @@ lines.push(
   '}',
   statusClasses,
   '',
+  '.sc-tabular { font-variant-numeric: tabular-nums; }',
+  ".sc-mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }",
+  '',
 );
 
 mkdirSync(resolve(root, 'dist'), { recursive: true });
