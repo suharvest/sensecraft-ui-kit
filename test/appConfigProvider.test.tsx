@@ -72,4 +72,17 @@ describe('AppConfigProvider', () => {
     expect(btn.textContent).toBe('确认');
     expect(btn.classList.contains('ant-btn-two-chinese-chars')).toBe(false);
   });
+
+  it('显式传 autoInsertSpaceInButton={true} 时保留两字中文插空格', () => {
+    const i18n = initI18n({ instance: createInstance(), defaultLanguage: 'zh' });
+    const { container } = render(
+      <I18nextProvider i18n={i18n}>
+        <AppConfigProvider autoInsertSpaceInButton>
+          <Button type="primary">确认</Button>
+        </AppConfigProvider>
+      </I18nextProvider>,
+    );
+    const btn = container.querySelector('button.ant-btn') as HTMLButtonElement;
+    expect(btn.textContent).toBe('确 认');
+  });
 });

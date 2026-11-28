@@ -1,4 +1,4 @@
-import { ConfigProvider, Empty } from 'antd';
+import { ConfigProvider, Empty, version as antdVersion } from 'antd';
 import type { ComponentProps } from 'react';
 import zhCN from 'antd/locale/zh_CN.js';
 import enUS from 'antd/locale/en_US.js';
@@ -25,24 +25,36 @@ export type AppConfigProviderProps = ConfigProviderProps;
  *
  * 宿主已经显式传了 `locale` 或 `renderEmpty` 时以宿主为准（可用于覆盖成业务定制文案）。
  */
+function needsLegacyAutoInsertProp(ver: string): boolean {
+  const [major, minor] = ver.split('.').map((part) => Number.parseInt(part, 10));
+  return Number.isFinite(major) && Number.isFinite(minor) && (major < 5 || (major === 5 && minor < 17));
+}
+
 export function AppConfigProvider({
   locale,
   renderEmpty,
   theme,
   button,
-  autoInsertSpaceInButton = false,
+  autoInsertSpaceInButton,
   ...rest
 }: ConfigProviderProps) {
   const { t, i18n } = useTranslation(COMMON_NAMESPACE);
   const lang = resolveLanguage(i18n.language);
+  const resolvedAutoInsertSpace = button?.autoInsertSpace ?? autoInsertSpaceInButton ?? false;
+  const legacyProps =
+    autoInsertSpaceInButton !== undefined
+      ? { autoInsertSpaceInButton }
+      : needsLegacyAutoInsertProp(antdVersion)
+        ? { autoInsertSpaceInButton: resolvedAutoInsertSpace }
+        : {};
 
   return (
     <ConfigProvider
       theme={theme ?? antdTheme}
       locale={locale ?? ANTD_LOCALE_MAP[lang]}
       renderEmpty={renderEmpty ?? (() => <Empty description={t('error.noData')} />)}
-      autoInsertSpaceInButton={autoInsertSpaceInButton}
-      button={{ autoInsertSpace: false, ...button }}
+      {...legacyProps}
+      button={{ ...button, autoInsertSpace: resolvedAutoInsertSpace }}
       {...rest}
     />
   );
