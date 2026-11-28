@@ -42,11 +42,9 @@ export function AppConfigProvider({
   const lang = resolveLanguage(i18n.language);
   const resolvedAutoInsertSpace = button?.autoInsertSpace ?? autoInsertSpaceInButton ?? false;
   const legacyProps =
-    autoInsertSpaceInButton !== undefined
-      ? { autoInsertSpaceInButton }
-      : needsLegacyAutoInsertProp(antdVersion)
-        ? { autoInsertSpaceInButton: resolvedAutoInsertSpace }
-        : {};
+    autoInsertSpaceInButton !== undefined || needsLegacyAutoInsertProp(antdVersion)
+      ? { autoInsertSpaceInButton: resolvedAutoInsertSpace }
+      : {};
 
   return (
     <ConfigProvider
