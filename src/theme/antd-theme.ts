@@ -88,6 +88,7 @@ export const antdTheme: ThemeConfig = {
       // 按 WCAG 1.4.11 非文字 UI 3:1 门槛核算，primary 对白仅 2.17:1 同样不达标，
       // 一并改为 primaryDark。
       itemSelectedColor: colors.primaryDark,
+      itemHoverColor: colors.primaryDarkHover,
       inkBarColor: colors.primaryDark,
     },
     Radio: {

@@ -123,6 +123,7 @@ export function AppShell(props: AppShellProps) {
 
   const resolvedOpenKeys = collapsed ? undefined : openKeys ?? internalOpenKeys;
   const handleOpenChange = (nextKeys: string[]) => {
+    if (collapsed) return;
     if (openKeys === undefined) {
       setInternalOpenKeys(nextKeys);
     }
@@ -176,7 +177,7 @@ export function AppShell(props: AppShellProps) {
           style={{ borderInlineEnd: 'none' }}
         />
         {!collapsed && versionText && (
-          <div style={{ position: 'absolute', bottom: 12, left: 16, color: colors.textTertiary, fontSize: 12 }}>
+          <div style={{ position: 'absolute', bottom: 12, left: 16, color: colors.textSecondary, fontSize: 12 }}>
             {versionText}
           </div>
         )}

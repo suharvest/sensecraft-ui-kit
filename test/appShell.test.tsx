@@ -88,6 +88,16 @@ describe('AppShell', () => {
     expect(onOpenChange).toHaveBeenCalledWith(['/devices', '/system']);
   });
 
+  it('折叠再展开侧栏后保留此前展开的子菜单状态', () => {
+    renderShell({ selectedKey: '/devices/list' });
+    expect(screen.queryByText('设备列表')?.closest('ul')?.classList.contains('ant-menu-hidden')).toBe(false);
+
+    const toggle = screen.getByLabelText('toggle-sider');
+    fireEvent.click(toggle);
+    fireEvent.click(toggle);
+    expect(screen.queryByText('设备列表')?.closest('ul')?.classList.contains('ant-menu-hidden')).toBe(false);
+  });
+
   it('Sider 与 Header 使用统一中性边框色 #E5E7EB', () => {
     const { container } = renderShell({ selectedKey: '/dashboard' });
     const sider = container.querySelector('.ant-layout-sider') as HTMLElement;
