@@ -1,6 +1,6 @@
 {
   "name": "@suharvest/ui-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shared React + antd UI kit for SenseCraft demo applications (theme tokens, app shell, page patterns, i18n).",
   "license": "MIT",
   "repository": {
@@ -14,7 +14,8 @@
   "files": [
     "dist",
     "README.md",
-    "docs"
+    "docs",
+    "skills"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",

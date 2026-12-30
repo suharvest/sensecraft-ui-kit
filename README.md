@@ -15,14 +15,14 @@ Seeed SenseCraft 应用统一 UI 组件库 —— SenseCraft 系列应用的共�
 ### 1. npm registry（推荐）
 
 ```bash
-npm install @suharvest/ui-kit@^0.1.7
+npm install @suharvest/ui-kit@^0.2.1
 ```
 
 ```jsonc
 // package.json
 {
   "dependencies": {
-    "@suharvest/ui-kit": "^0.1.7"
+    "@suharvest/ui-kit": "^0.2.1"
   }
 }
 ```
@@ -38,7 +38,7 @@ registry 不可用时的备选方案，仓库转公开前消费方机器需要�
 // package.json
 {
   "dependencies": {
-    "@suharvest/ui-kit": "git+ssh://git@github.com/suharvest/sensecraft-ui-kit.git#v0.1.7"
+    "@suharvest/ui-kit": "git+ssh://git@github.com/suharvest/sensecraft-ui-kit.git#v0.2.1"
   }
 }
 ```
@@ -64,6 +64,30 @@ cd <消费方仓库>/web/ui && npm link @suharvest/ui-kit
 但 `viteKitPreset()` 仍需保留：它同时负责 `optimizeDeps` 与 antd 主题的 token 注入。
 
 peerDependencies（宿主应用自己装）：`react` `react-dom` `antd@^5.12` `react-router-dom@^6.8` `react-i18next`。
+
+## AI Agent / 同事快速上手
+
+1. **安装包**（React / Vue / Node 项目；包内技能文档自 `0.2.1` 起随包发布）：
+   ```bash
+   npm install @suharvest/ui-kit@^0.2.1
+   ```
+2. **按技术栈选择接入层级**（详见 [`docs/MIGRATION.md`](docs/MIGRATION.md)）：
+   - **React 应用**：按下方「Vite 配置」与「接入三步」接入全套组件、token 与双语词典。
+   - **Vue 应用**：业务代码无需导入 React/antd，直接 `import '@suharvest/ui-kit/tokens.css'` 使用 CSS 变量（npm 7+ 安装时可能自动拉取 peerDependencies；若需零依赖可直接拷贝 `dist/tokens.css`）。
+   - **原生 JS / 静态页**：直接拷贝 `node_modules/@suharvest/ui-kit/dist/tokens.css` 到静态资源目录并在 HTML 中引入。
+3. **给 AI Agent 安装规范 Skill**（`skills/sensecraft-ui/SKILL.md` 自 `@suharvest/ui-kit@0.2.1` 起内置）：
+   按所用 Agent 复制到对应的技能目录（技能描述要求仅在显式请求时使用，避免普通前端任务自动触发）：
+   - **Claude Code**（项目 `.claude/skills/sensecraft-ui/SKILL.md` 或全局 `~/.claude/skills/sensecraft-ui/SKILL.md`，用 `/sensecraft-ui` 触发）：
+     ```bash
+     mkdir -p .claude/skills/sensecraft-ui
+     cp node_modules/@suharvest/ui-kit/skills/sensecraft-ui/SKILL.md .claude/skills/sensecraft-ui/SKILL.md
+     ```
+   - **Codex**（项目 `.agents/skills/sensecraft-ui/SKILL.md` 或全局 `~/.agents/skills/sensecraft-ui/SKILL.md`，用 `$sensecraft-ui` 触发）：
+     ```bash
+     mkdir -p .agents/skills/sensecraft-ui
+     cp node_modules/@suharvest/ui-kit/skills/sensecraft-ui/SKILL.md .agents/skills/sensecraft-ui/SKILL.md
+     ```
+   未安装 npm 包的静态页项目，也可直接从 [GitHub 仓库](https://github.com/suharvest/sensecraft-ui-kit/blob/main/skills/sensecraft-ui/SKILL.md) 获取该文件。
 
 ## Vite 配置（必读）
 
